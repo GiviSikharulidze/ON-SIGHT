@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ book.title }} | Divine Detail</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --heaven-bg: #ffffff; 
+            --divine-gold: #b8860b; 
+            --soft-glow: rgba(184, 134, 11, 0.1); 
+        }
+
+        body { 
+            background: var(--heaven-bg); 
+            color: var(--divine-gold); 
+            font-family: 'Cinzel', serif; 
+            margin: 0; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            min-height: 100vh;
+        }
+        
+        /* Portal Navigation */
+        .portal-header { margin-top: 40px; text-align: center; }
+        .gate-icon svg { fill: none; stroke: var(--divine-gold); stroke-width: 1.2; }
+        .portal-links { margin-top: 15px; display: flex; flex-direction: column; gap: 5px; }
+        .portal-links a { 
+            text-decoration: none; 
+            color: var(--divine-gold); 
+            font-size: 0.7rem; 
+            letter-spacing: 3px; 
+            transition: 0.3s; 
+            opacity: 0.8;
+        }
+        .portal-links a:hover { letter-spacing: 5px; opacity: 1; }
+
+        /* The Big Round-Cornered Frame */
+        .sanctuary-frame { 
+            max-width: 1000px; 
+            width: 85%; 
+            margin: 50px 0 80px 0;
+            background: #fff;
+            padding: 60px;
+            /* Big Rounded Corners */
+            border-radius: 50px; 
+            /* Soft Shadow/Glow */
+            border: 1px solid rgba(184, 134, 11, 0.15);
+            box-shadow: 0 30px 80px var(--soft-glow);
+            
+            display: grid; 
+            grid-template-columns: 1fr 1.2fr; 
+            gap: 60px;
+            align-items: start;
+        }
+
+        .cover-side img { 
+            width: 100%; 
+            border-radius: 20px; /* Matching rounded theme for the cover */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: 0.5s;
+        }
+        
+        .content-side h1 { 
+            font-size: 3rem; 
+            color: #222; 
+            margin: 0 0 10px 0; 
+            line-height: 1.1;
+        }
+        .content-side h2 { 
+            font-size: 1.1rem; 
+            letter-spacing: 4px; 
+            margin-bottom: 40px; 
+            opacity: 0.7; 
+        }
+        
+        h3 { 
+            border-bottom: 1px solid var(--soft-glow); 
+            padding-bottom: 10px; 
+            font-size: 0.8rem; 
+            margin-top: 40px; 
+            letter-spacing: 2px;
+        }
+        
+        p { 
+            color: #555; 
+            line-height: 1.8; 
+            font-size: 1rem;
+        }
+        
+        .inner-return { 
+            display: inline-block; 
+            margin-top: 25px; 
+            color: var(--divine-gold); 
+            text-decoration: none; 
+            font-size: 0.75rem; 
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--divine-gold);
+            padding-bottom: 2px;
+            transition: 0.3s;
+        }
+        .inner-return:hover { color: #000; border-color: #000; }
+
+        .archivist-note {
+            background: rgba(184, 134, 11, 0.03);
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Responsive for mobile */
+        @media (max-width: 850px) {
+            .sanctuary-frame { grid-template-columns: 1fr; padding: 30px; border-radius: 30px; }
+            .content-side h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-header">
+        <div class="gate-icon">
+            <svg width="45" height="60" viewBox="0 0 24 32">
+                <path d="M2,30 V12 C2,6 6.5,2 12,2 C17.5,2 22,6 22,12 V30 M12,2 V30 M2,22 H22 M2,15 H22" />
+            </svg>
+        </div>
+        <div class="portal-links">
+            <a href="/">BACK TO GATES</a>
+            <a href="{% url 'book-list' %}">BACK TO ARCHIVES</a>
+        </div>
+    </div>
+
+    <div class="sanctuary-frame">
+        <div class="cover-side">
+            <img src="https://covers.openlibrary.org/b/title/{{ book.title|urlencode }}-L.jpg" alt="Cover Image">
+        </div>
+        
+        <div class="content-side">
+            <h1>{{ book.title }}</h1>
+            <h2>BY {{ book.author|upper }}</h2>
+            
+            <h3>THE CHRONICLE</h3>
+            <p>{{ book.author_bio|default:"The history of this scroll remains a mystery to the heavens." }}</p>
+            
+            <a href="{% url 'book-list' %}" class="inner-return">← RETURN TO THE ARCHIVES</a>
+            
+            <h3>ARCHIVIST INSIGHT</h3>
+            <div class="archivist-note">
+                <p>"{{ book.review|default:"The pages are blank, awaiting a soul to describe them." }}"</p>
+            </div>
+            
+            <p style="font-size: 0.7rem; opacity: 0.4; margin-top: 30px; letter-spacing: 2px;">
+                REVEALED IN THE YEAR {{ book.published_date }}
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

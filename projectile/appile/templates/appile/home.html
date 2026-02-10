@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Collection</title>
+    <style>
+        :root { --gold: #d4af37; --dark: #0a0a0b; }
+        body { 
+            background: radial-gradient(circle at center, #1c1c1f 0%, var(--dark) 100%); 
+            color: #e0e0e0; font-family: "Playfair Display", serif; 
+            margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .container { text-align: center; max-width: 900px; }
+        h1 { font-size: 5rem; text-transform: uppercase; letter-spacing: 0.2em; margin: 0; color: #fff; }
+        .accent { width: 80px; height: 2px; background: var(--gold); margin: 2rem auto; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 3rem; }
+        .card { 
+            background: #161618; border: 1px solid rgba(255,255,255,0.05); padding: 4rem 2rem; 
+            text-decoration: none; color: inherit; transition: 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+        .card h2 { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p style="letter-spacing: 8px; font-size: 0.8rem; color: var(--gold);">EST. 2026</p>
+        <h1>The Collection</h1>
+        <div class="accent"></div>
+        <div class="grid">
+            <a href="/books/" class="card">
+                <h2>The Library</h2>
+                <p style="color: #888;">Explore the written word.</p>
+            </a>
+            <a href="/movies/" class="card">
+                <h2>The Theater</h2>
+                <p style="color: #888;">Experience the vision.</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
